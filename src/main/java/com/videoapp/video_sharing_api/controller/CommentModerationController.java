@@ -10,9 +10,7 @@ import tools.jackson.databind.JsonNode;
 
 @RestController
 @RequestMapping("/api/comments")
-@CrossOrigin(origins = {
-        "http://localhost:5173"
-})
+@CrossOrigin(origins = "*")
 public class CommentModerationController {
     private final BedrockModerationService moderationService;
 
