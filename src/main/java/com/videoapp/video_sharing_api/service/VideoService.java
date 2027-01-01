@@ -22,6 +22,7 @@ public class VideoService {
     private  final AzureBlobService azureBlobService;
     private final VideoRepository videoRepository;
     private  final UserRepository userRepository;
+    private final SubtitleService subtitleService;
 private  final VideoMapper videoMapper;
     public Video uploadVideo(String title, String description, Long userId, MultipartFile file) throws IOException
     {
@@ -39,7 +40,20 @@ private  final VideoMapper videoMapper;
         video.setBlob_url(blobUrl);
         video.setCreated_at(OffsetDateTime.now());
 
-        return videoRepository.save(video);
+//        return videoRepository.save(video);
+        Video savedVideo = videoRepository.save(video);
+
+// Start subtitle generation
+        try {
+            subtitleService.startTranscription(
+                    savedVideo.getId(),
+                    savedVideo.getBlob_url()
+            );
+        } catch (Exception e) {
+            System.err.println("Failed to start subtitle generation: " + e.getMessage());
+        }
+
+        return savedVideo;
     }
     public List<VideoResponse> getAllVideos()
     {
