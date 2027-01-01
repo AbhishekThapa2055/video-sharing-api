@@ -42,6 +42,7 @@ public class AzureBlobService {
                 .key(objectKey)
                 .contentType("video/mp4")
                 .contentLength(file.getSize())
+                .cacheControl("public, max-age=86400")
                 .build();
 
         try (var inputStream = file.getInputStream()) {
